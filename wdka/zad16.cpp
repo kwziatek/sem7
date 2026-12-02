@@ -21,8 +21,7 @@ WriterInt mod_step(int a, int b) {
 // Rekurencyjny algorytm Euklidesa wykorzystujący liftA2
 WriterInt gcd_writer(WriterInt a, WriterInt b) {
     if (b.value == 0) {
-        // Warunek stopu: dopisujemy informację o wyniku za pomocą bind i tell
-        return bind(a, [](int res) {
+        return liftA2(a, b, [](int res, int) {
             return WriterInt{res, "Koniec: NWD = " + std::to_string(res) + "\n"};
         });
     }
@@ -30,15 +29,11 @@ WriterInt gcd_writer(WriterInt a, WriterInt b) {
     // Obliczamy nową resztę (a % b) wraz z jej historią za pomocą liftA2
     WriterInt remainder = liftA2(a, b, mod_step);
     
-    // Przekazujemy b (bez jego starego logu, bo b ma już ten log lub jest nowym argumentem)
-    // Uwaga: aby uniknąć duplikowania logu 'b' w kolejnych krokach rekurencji,
-    // b przekazujemy z wyczyszczonym logiem, ponieważ jego historia została już wchłonięta do 'remainder'.
+    // Historia 'b' weszła już do 'remainder', więc przekazujemy dalej czyste unit(b.value)
     return gcd_writer(unit(b.value), remainder);
 }
 
 int main() {
-    // --- Test Zadania 16 ---
-    std::cout << "=== ZADANIE 16: Algorytm Euklidesa (GCD) z liftA2 ===\n";
     WriterInt a = {48, "Inicjalizacja a = 48\n"};
     WriterInt b = {18, "Inicjalizacja b = 18\n"};
 
