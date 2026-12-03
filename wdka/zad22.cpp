@@ -32,6 +32,29 @@ std::vector<T> mul_series(const std::vector<T>& alpha, const std::vector<T>& bet
     return result;
 }
 
+// Odwracanie n pierwszych wyrazów szeregu formalnego alpha^(-1) (czas: O(n^2))
+// Wymaga alpha[0] != 0
+template <typename T>
+std::vector<T> inv_series(const std::vector<T>& alpha) {
+    assert(!alpha.empty());
+    assert(alpha[0] != T(0));
+
+    size_t n = alpha.size();
+    std::vector<T> gamma(n, T(0));
+
+    gamma[0] = T(1) / alpha[0];
+
+    for (size_t k = 1; k < n; ++k) {
+        T sum = T(0);
+        for (size_t i = 1; i <= k; ++i) {
+            sum += alpha[i] * gamma[k - i];
+        }
+        gamma[k] = -sum / alpha[0];
+    }
+
+    return gamma;
+}
+
 template <typename T>
 void print_series(const std::string& name, const std::vector<T>& s) {
     std::cout << name << " = ";
@@ -51,12 +74,17 @@ int main() {
 
     std::vector<double> sum = add_series(alpha, beta);
     std::vector<double> prod = mul_series(alpha, beta);
+    std::vector<double> inv = inv_series(alpha);
 
     print_series("alpha", alpha);
     print_series("beta ", beta);
     std::cout << "---\n";
     print_series("alpha + beta", sum);
     print_series("alpha * beta", prod);
+    print_series("alpha ^(-1)", inv);
+
+    // Weryfikacja: alpha * alpha^-1 powinno dać 1 + 0X + OX^2 + 0X^3 + ...
+    print_series("check (a * a^-1)", mul_series(alpha, inv));
 
     return 0;
 }

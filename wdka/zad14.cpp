@@ -44,26 +44,43 @@ std::vector<Complex> idft(const std::vector<Complex>& X) {
     return x;
 }
 
-int main() {
-    // Przykładowy sygnał wejściowy (może składać się z liczb rzeczywistych lub zespolonych)
-    std::vector<Complex> signal = {1.0, 2.0, 3.0, 4.0};
+// Splot liniowy dwóch ciągów za pomocą DFT i IDFT
+std::vector<Complex> convolution(std::vector<Complex> a, std::vector<Complex> b) {
+    if (a.empty() || b.empty()) return {};
 
-    // Obliczenie DFT
-    std::vector<Complex> spectrum = dft(signal);
+    // Długość wyniku splotu liniowego to |a| + |b| - 1
+    size_t result_size = a.size() + b.size() - 1;
 
-    std::cout << std::fixed << std::setprecision(4);
-    std::cout << "Wynik DFT:\n";
-    for (size_t k = 0; k < spectrum.size(); ++k) {
-        std::cout << "X[" << k << "] = " << spectrum[k] << "\n";
+    // Dopełnienie zerami (zero-padding), aby uniknąć splotu cyklicznego
+    a.resize(result_size, Complex(0.0, 0.0));
+    b.resize(result_size, Complex(0.0, 0.0));
+
+    // Transformata obu sygnałów
+    std::vector<Complex> A = dft(a);
+    std::vector<Complex> B = dft(b);
+
+    // Mnożenie punktowe w dziedzinie częstotliwości
+    std::vector<Complex> C(result_size);
+    for (size_t k = 0; k < result_size; ++k) {
+        C[k] = A[k] * B[k];
     }
 
-    // Powrót do dziedziny czasu (IDFT) w celu weryfikacji
-    std::vector<Complex> reconstructed = idft(spectrum);
+    // Powrót do dziedziny czasu
+    return idft(C);
+}
 
-    std::cout << "\nOdtworzony sygnal (IDFT):\n";
-    for (size_t j = 0; j < reconstructed.size(); ++j) {
-        // Bierzemy część rzeczywistą (część urojona powinna być bliska 0)
-        std::cout << "x[" << j << "] = " << reconstructed[j].real() << "\n";
+int main() {
+    // Przykładowe ciągi (odpowiadają wielomianom: 1 + 2x + 3x^2 oraz 4 + 5x)
+    std::vector<Complex> a = {1.0, 2.0, 3.0};
+    std::vector<Complex> b = {4.0, 5.0};
+
+    std::vector<Complex> conv = convolution(a, b);
+
+    std::cout << std::fixed << std::setprecision(4);
+    std::cout << "Splot (a * b):\n";
+    for (size_t i = 0; i < conv.size(); ++i) {
+        // Dla danych rzeczywistych część urojona jest bliska 0
+        std::cout << "c[" << i << "] = " << conv[i].real() << "\n";
     }
 
     return 0;
