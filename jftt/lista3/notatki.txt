@@ -15,3 +15,9 @@ postać infiksowa i postfiksowa wyrażenia arytmetycznego:
         - operator znajduje sie po liczbach, na których działa. 
         Nie wymaga nawiasów ani priorytetów operatorów, wykonywana od lewej
         do prawej. Idealna dla komputerów.
+
+Lex działa jako analizator leksykalny - tnie surowy ciąg znaków na elementy znaczące tzw. tokeny
+
+Bison działa jako analizator składniowy - odbiera tokeny z lexa i sprawdza, czy
+układają się w poprawną strukturę gramatyczną, pilnuje kolejności działań i nawiasów
+oraz wykonuje właściwą akcję. 
