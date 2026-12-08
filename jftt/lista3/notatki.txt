@@ -1,0 +1,17 @@
+ciało GF(1234577)
+    - to ciało, które ma dokładnie 1234577 elementów (0, 1, ..., 1234576)
+    - operacjami w tym ciele jest "+" i "*" modulo 1234577
+    - dla "+" elementem neutralnym jest 0, dla "*" 1
+    - każdy element ma odwrotność, bo 1234577 jest pierwsza
+        - względem "+": dla q, odwrtoność to 1234577 - q
+        - względem "*": dla q, odwrtoność do q^-1 takie że q*q^-1 (przystaje mod 1234577) 1
+            - wiemy, że dla każdego q zachodzi, bo 1234577 jest pierwsza
+
+postać infiksowa i postfiksowa wyrażenia arytmetycznego:
+    -infiksowa:
+        - operator znajduje się pomiędzy liczbami. Wymaga nawiasów 
+        oraz reguł kolejności wykonywania działań.
+    - postfiksowa (Odwrotna notacja polska) 
+        - operator znajduje sie po liczbach, na których działa. 
+        Nie wymaga nawiasów ani priorytetów operatorów, wykonywana od lewej
+        do prawej. Idealna dla komputerów.
