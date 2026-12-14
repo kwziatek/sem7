@@ -10,7 +10,7 @@ char *create_string(char *value, int length) {
 }
 %}
 %%
-[0-9]+  {yylval.num_val = (int) strtol(yytext, (char **)NULL, 10); return NUMB; }  /* wywali się dla yytext = 0* */
+[0-9]+  {yylval.num_val = (int) strtoll(yytext, (char **)NULL, 10); return NUMB; }  /* wywali się dla yytext = 0* */
 "+"     {return PLUS;}
 "-"     {return MINU;}
 "*"     {return MULT;}
